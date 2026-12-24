@@ -6,7 +6,7 @@ public class Main {
         String url = "jdbc:mysql://localhost:3306/bankdb";
         Scanner sc = new Scanner(System.in);
 
-        try (Connection con = DriverManager.getConnection(url, "root", "123456")) {
+        try (Connection con = DriverManager.getConnection(url, "root", "DB-Password")) {
             while (true) {
                 System.out.println("1.Balance 2.Deposit 3.Withdraw 4.Exit 5.Create 6.Delete 7.Transfer");
                 try {
