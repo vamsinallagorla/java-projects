@@ -69,4 +69,29 @@ public class AccountController {
     public List<Map<String,Object>> history(@PathVariable("accNo")int accNo){
         return jdbc.queryForList("select *from history where accNo=? order by id desc",accNo);
     }
+
+    @PostMapping("/accounts")
+    public String createAccount(@RequestParam("accNo") int accNo,
+                                @RequestParam("owner" )String owner,
+                                @RequestParam("balance") double balance){
+        if(balance<0){
+            return "invalid balance";
+        }
+        try{
+            jdbc.update("INSERT INTO account values(?,?,?)",accNo,owner,balance);
+        }
+        catch(org.springframework.dao.DuplicateKeyException e){
+            return "Account already exists";
+        }
+        return "Account Created";
+        
+    }
+    @DeleteMapping("/accounts/{accNo}")
+    public String deleteAccount(@PathVariable("accNo")int accNo){
+        int rows=jdbc.update("delete from account where acc_no=?",accNo);
+        if(rows==0){
+            return "account not find";
+        }
+        return "Account deleted";
+    }
 }

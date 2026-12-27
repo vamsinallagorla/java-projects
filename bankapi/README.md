@@ -9,6 +9,9 @@ A simple banking REST API built with Java, Spring Boot, JdbcTemplate, MySQL and 
 - View the transaction history of an account
 - Rejects zero or negative amounts and insufficient balance
 - Uses `@Transactional`, so a failed transfer is rolled back
+- Creation and Deletion of Account 
+- Duplicate accounts not allowed and validate initial balance is not lessthan zero
+- Deleting missing Account return "Account not found"
 
 ## Endpoints
 
@@ -20,6 +23,8 @@ A simple banking REST API built with Java, Spring Boot, JdbcTemplate, MySQL and 
 | POST | `/accounts/{accNo}/withdraw?amount=100` | Withdraw |
 | POST | `/accounts/{accNo}/transfer?to=102&amount=100` | Transfer |
 | GET | `/accounts/{accNo}/history` | Transaction history |
+| POST |`/accounts?accNo=103&owner=Ravi&balance=2000`| Create Account|
+| DELETE |`/accounts/{accNo}`| Delete Account |
 
 ## Database setup
 
@@ -65,5 +70,4 @@ curl.exe -i -X POST "http://localhost:8080/accounts/101/transfer?to=102&amount=1
 
 ## Planned
 
-- Create and delete accounts
 - Controller, Service and Repository layers
