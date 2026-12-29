@@ -24,7 +24,7 @@ A simple banking REST API built with Java, Spring Boot, JdbcTemplate, MySQL and 
 | POST | `/accounts/{accNo}/transfer?to=102&amount=100` | Transfer |
 | GET | `/accounts/{accNo}/history` | Transaction history |
 | POST |`/accounts?accNo=103&owner=Ravi&balance=2000`| Create Account|
-| PUt |`/accounts/{accNo}/?owner=priya`| Change owner Name |
+| PUT |`/accounts/{accNo}/?owner=priya`| Change owner Name |
 | DELETE |`/accounts/{accNo}`| Delete Account |
 
 ## Database setup
