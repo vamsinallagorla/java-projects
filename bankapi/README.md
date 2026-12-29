@@ -24,6 +24,7 @@ A simple banking REST API built with Java, Spring Boot, JdbcTemplate, MySQL and 
 | POST | `/accounts/{accNo}/transfer?to=102&amount=100` | Transfer |
 | GET | `/accounts/{accNo}/history` | Transaction history |
 | POST |`/accounts?accNo=103&owner=Ravi&balance=2000`| Create Account|
+| PUt |`/accounts/{accNo}/?owner=priya`| Change owner Name |
 | DELETE |`/accounts/{accNo}`| Delete Account |
 
 ## Database setup
@@ -40,7 +41,7 @@ CREATE TABLE account (
 
 CREATE TABLE history (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    acc_no INT,
+    accNo INT,
     type VARCHAR(20),
     amount DECIMAL(10,2),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -68,6 +69,3 @@ The default MySQL user is `root`. You can change it in `src/main/resources/appli
 curl.exe -i -X POST "http://localhost:8080/accounts/101/transfer?to=102&amount=100"
 ```
 
-## Planned
-
-- Controller, Service and Repository layers
