@@ -36,6 +36,11 @@ public class ContactController {
     public List<Contact> getAllContacts() {
         return contactRepository.findAll();
     }
+    @GetMapping("/{id}")
+    public Contact getById(@PathVariable Long id){
+        return contactRepository.findById(id).orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Contact not found"));
+    }
 
     @PostMapping
     public Contact createContact(@Valid @RequestBody Contact contact) {

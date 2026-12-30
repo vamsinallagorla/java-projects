@@ -48,6 +48,8 @@ Each contact contains:
 - Delete confirmation message
 - Store contact information in MySQL
 - Responsive user interface
+- Validation performed 
+- Postman collection Included for APIs Testing
 
 ## Project Structure
 
