@@ -13,6 +13,7 @@ A simple banking REST API built with Java, Spring Boot, JdbcTemplate, MySQL and 
 - Duplicate accounts not allowed and validate initial balance is not lessthan zero
 - Deleting missing Account return "Account not found"
 - Postman collection included for testing the APIs
+- Web page built with HTML and Javascript(open/index.html)
 
 ## Endpoints
 
