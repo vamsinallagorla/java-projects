@@ -4,6 +4,11 @@ package com.example.contactmanagement.controller;
 import com.example.contactmanagement.model.Contact;
 import com.example.contactmanagement.repository.ContactRepository;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,16 +38,17 @@ public class ContactController {
     }
 
     @PostMapping
-    public Contact createContact(@RequestBody Contact contact) {
+    public Contact createContact(@Valid @RequestBody Contact contact) {
+        contact.setId(null);
         return contactRepository.save(contact);
     }
 
     @PutMapping("/{id}")
     public Contact updateContact(@PathVariable Long id,
-                                 @RequestBody Contact updatedContact) {
+                                 @Valid @RequestBody Contact updatedContact) {
 
         Contact contact = contactRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Contact not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Contact not found"));
 
         contact.setName(updatedContact.getName());
         contact.setEmail(updatedContact.getEmail());
@@ -53,6 +59,9 @@ public class ContactController {
 
     @DeleteMapping("/{id}")
     public String deleteContact(@PathVariable Long id) {
+        if(!contactRepository.existsById(id)){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Contact not found");
+        }
         contactRepository.deleteById(id);
         return "Contact deleted successfully";
     }
